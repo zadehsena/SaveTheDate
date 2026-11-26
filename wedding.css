@@ -11,8 +11,9 @@
 .wedding-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: clamp(16px, 2.8vw, 44px); }
 .wedding-nav a, .wedding-eyebrow, .wedding-location, .countdown-label, .detail-note, .text-link, .wedding-button, .wedding-footer p { font-family: 'DM Sans', Arial, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .17em; text-transform: uppercase; }
 .wedding-nav a { position: relative; padding: 12px 0; text-decoration: none; letter-spacing: .12em; }
-.wedding-nav a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: transparent; }
-.wedding-nav a[aria-current]::after, .wedding-nav a:hover::after { background: #8b574d; }
+.wedding-nav a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #8b574d; transform: scaleX(0); transform-origin: left center; transition: transform .25s ease-out; }
+.wedding-nav a[aria-current]::after, .wedding-nav a:hover::after, .wedding-nav a:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .wedding-nav a::after { transition: none; } }
 .home-intro { text-align: center; padding: 54px 0 32px; }
 .wedding-eyebrow { color: #8b574d; margin: 0 0 22px; }
 #wedding-site h1 { font-size: clamp(42px, 5.6vw, 86px); line-height: 1.05; font-weight: 400; text-wrap: balance; }
@@ -63,6 +64,19 @@
 .travel-icon { display: block; width: 64px; height: 64px; margin: 4px auto 24px; color: #263f34; }
 .info-grid h2 { font-size: 34px; font-style: italic; }
 .info-grid p, .rsvp-preview p { font-size: 23px; line-height: 1.5; }
+.info-grid.travel-rows { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 900px; }
+.travel-rows article { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 32px; padding: 32px 0; text-align: left; }
+.travel-rows article:last-child { border-bottom: 1px solid #a0ad96; }
+.travel-rows .travel-icon { margin: 0 auto; }
+.travel-copy p { margin: 10px 0 0; }
+.travel-copy .travel-label { margin: 0 0 12px; font-size: 11px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .info-grid.travel-rows { gap: 0; }
+  .travel-rows article { grid-template-columns: 48px minmax(0, 1fr); gap: 20px; padding: 26px 0; }
+  .travel-rows .travel-icon { width: 44px; height: 44px; }
+  .travel-copy h2 { font-size: 29px; }
+  .travel-copy p { font-size: 21px; }
+}
 .rsvp-preview { max-width: 600px; margin: auto; padding: 32px; border-top: 1px solid #a0ad96; border-bottom: 1px solid #a0ad96; }
 .rsvp-preview .wedding-eyebrow { font-size: 12px; }
 @keyframes party-card-reveal {
@@ -105,10 +119,18 @@
 @media (prefers-reduced-motion: reduce) { .party-card-inner { transition: none; } }
 .party-name { min-height: 68px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; line-height: 1.45; }
 .party-name > span { display: block; color: #8b574d; font-size: 16px; font-style: italic; margin-top: 6px; }
-.faq-list { text-align: left; }
-.faq-list details { border-bottom: 1px solid #cbd3c8; padding: 22px 0; }
-.faq-list summary { font-size: 27px; cursor: pointer; }
-.faq-list p { font-size: 22px; line-height: 1.5; margin-bottom: 0; color: #617365; }
+.faq-list { max-width: 1120px; text-align: left; }
+.faq-item { border-bottom: 1px solid #b9c6af; }
+#wedding-site .faq-heading { margin: 0; font: inherit; }
+.faq-question { display: grid; grid-template-columns: 42px minmax(0, 1fr) 24px; align-items: center; gap: 18px; width: 100%; padding: 34px 0; border: 0; background: transparent; color: #263f34; font: inherit; font-size: 27px; line-height: 1.35; text-align: left; cursor: pointer; }
+.faq-number { color: #a65e4b; font-size: 25px; font-style: italic; }
+.faq-chevron { width: 24px; height: 24px; color: #718373; transition: transform .35s ease; }
+.faq-question[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+.faq-answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .35s ease; }
+.faq-answer[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+.faq-answer > div { min-height: 0; overflow: hidden; }
+.faq-answer p { padding: 0 42px 30px 60px; margin: 0; color: #617365; font-size: 22px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .faq-answer, .faq-chevron { transition: none; } }
 @media (min-width: 1600px) { .home-intro { padding-top: 65px; } }
 @media (max-width: 960px) { .party-grid ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wedding-header { flex-direction: column; gap: 14px; } .wedding-nav { justify-content: center; gap: 12px 24px; } .wedding-nav a { font-size: 11px; } .weekend-grid article { padding: 0 12px; } }
 @media (max-width: 600px) {
@@ -143,5 +165,65 @@
   .party-name > span { font-size: 14px; }
 
   .rsvp-preview { padding: 22px 0; }
-  .faq-list summary { font-size: 24px; }
+  .faq-question { grid-template-columns: 30px minmax(0, 1fr) 20px; gap: 10px; font-size: 24px; padding: 26px 0; }
+  .faq-number { font-size: 22px; }
+  .faq-chevron { width: 20px; height: 20px; }
+  .faq-answer p { padding: 0 30px 24px 40px; font-size: 20px; }
+}
+
+/* Explore: a real map with a synchronized, keyboard-accessible place list. */
+.explore-toolbar, .explore-filters, .explore-layout { max-width: 1200px; margin-right: auto; margin-left: auto; }
+.explore-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid #a0ad96; padding-top: 26px; }
+.explore-areas, .explore-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.explore-areas button, .explore-filters button, .explore-reset, #explore-map-retry { font: 12px 'DM Sans', Arial, sans-serif; color: #263f34; border: 1px solid #a0ad96; background: transparent; padding: 12px 18px; min-height: 44px; cursor: pointer; }
+.explore-areas button[aria-pressed="true"] { background: #263f34; color: #f8f6ef; border-color: #263f34; }
+.explore-filters { margin-top: 22px; margin-bottom: 24px; gap: 8px; }
+.explore-filters button { border-radius: 30px; padding: 9px 18px; }
+.explore-filters button[aria-pressed="true"] { background: #e0e6d8; border-color: #718373; }
+.explore-areas button:hover, .explore-filters button:hover { border-color: #8b574d; }
+.explore-draft { color: #8b574d; font-size: 17px; font-style: italic; margin: 0; }
+.explore-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; text-align: left; align-items: start; }
+.explore-map-column, .explore-places { min-width: 0; }
+.explore-map-frame { position: relative; border: 1px solid #a0ad96; background: #e5e9de; isolation: isolate; }
+#explore-map { height: 470px; width: 100%; z-index: 0; font-family: 'DM Sans', Arial, sans-serif; }
+.explore-map-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; background: #e5e9de; }
+.explore-map-message p { font-size: 22px; max-width: 330px; }
+.explore-reset { position: absolute; top: 12px; right: 12px; background: #f8f6ef; box-shadow: 0 1px 4px #263f3420; }
+.explore-map-note { font-size: 16px; line-height: 1.5; color: #617365; margin: 15px 0 0; }
+.explore-selection { min-height: 100px; padding: 22px 0 0; }
+.explore-selection h3 { font-weight: 400; font-size: 29px; margin: 0 0 6px; }
+.explore-selection p { margin: 0 0 10px; font-size: 19px; line-height: 1.4; color: #617365; }
+.explore-selection a { font-size: 12px; font-family: 'DM Sans', Arial, sans-serif; text-underline-offset: 4px; }
+.explore-list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.explore-list-heading h2 { font-size: 31px; font-style: italic; margin: 0; }
+#explore-count { font-size: 16px; color: #617365; margin: 0; white-space: nowrap; }
+#explore-list { list-style: none; margin: 0; padding: 0; }
+#explore-list li { border-top: 1px solid #cbd3c8; }
+.explore-place { width: 100%; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; text-align: left; padding: 20px 12px; border: 0; color: #263f34; background: transparent; font: inherit; cursor: pointer; }
+.explore-place[aria-pressed="true"] { background: #e9ede2; }
+.explore-place:hover { background: #edf0e8; }
+.explore-place-number { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #a0ad96; border-radius: 50%; font-size: 17px; margin-top: 4px; }
+.explore-place-title, .explore-place-category, .explore-place-description { display: block; }
+.explore-place-title { font-size: 25px; line-height: 1.15; margin: 5px 0 8px; }
+.explore-place-category { font: 9px 'DM Sans', Arial, sans-serif; letter-spacing: .13em; color: #8b574d; text-transform: uppercase; }
+.explore-place-description { font-size: 18px; color: #617365; line-height: 1.35; }
+.explore-pin { background: transparent; border: 0; }
+.explore-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #f8f6ef; border: 2px solid #263f34; box-shadow: 0 2px 6px #263f3433; }
+.explore-pin b { transform: rotate(45deg); font: 14px 'DM Sans', Arial, sans-serif; color: #263f34; }
+.explore-pin.is-selected span { background: #263f34; }
+.explore-pin.is-selected b { color: #f8f6ef; }
+#explore-map .leaflet-popup-content-wrapper, #explore-map .leaflet-popup-tip { background: #f8f6ef; color: #263f34; }
+#explore-map .leaflet-popup-content { font: 18px/1.4 'Cormorant Garamond', Georgia, serif; }
+#explore-map .leaflet-popup-content p { margin: 6px 0; }
+#explore-map .leaflet-control-attribution { font-size: 10px; }
+@media (max-width: 850px) {
+  .explore-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  #explore-map { height: 360px; }
+}
+@media (max-width: 600px) {
+  .explore-toolbar { align-items: flex-start; flex-direction: column; }
+  .explore-filters { gap: 6px; }
+  .explore-filters button { padding: 9px 12px; font-size: 11px; }
+  #explore-map { height: 320px; }
+  .explore-place { padding-left: 4px; padding-right: 4px; }
 }

@@ -61,6 +61,16 @@
     });
   });
 
+  site.querySelectorAll('.faq-question').forEach((question) => {
+    question.addEventListener('click', () => {
+      const expanded = question.getAttribute('aria-expanded') !== 'true';
+      const answer = document.getElementById(question.getAttribute('aria-controls'));
+      question.setAttribute('aria-expanded', String(expanded));
+      answer.setAttribute('aria-hidden', String(!expanded));
+      answer.inert = !expanded;
+    });
+  });
+
   // Count down to the start of the wedding date in Temecula (Pacific daylight time).
   // This is a date countdown; the ceremony time has not been announced.
   const weddingDate = Date.parse('2027-10-08T00:00:00-07:00');

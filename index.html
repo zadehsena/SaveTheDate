@@ -26,9 +26,10 @@
   <meta name="twitter:image" content="https://neushaandjacob.com/assets/save-the-date-social-v2.jpg">
   <link rel="canonical" href="https://neushaandjacob.com/">
   <link rel="stylesheet" href="gate.css?v=10">
-  <link rel="stylesheet" href="wedding.css?v=11">
+  <link rel="stylesheet" href="wedding.css?v=16">
   <script src="gate.js?v=3" defer></script>
-  <script src="wedding.js?v=3" defer></script>
+  <script src="wedding.js?v=4" defer></script>
+  <script src="explore.js?v=1" defer></script>
 </head>
 
 <body>
@@ -185,25 +186,30 @@
       </section>
 
       <section class="wedding-page inner-page" id="travel" aria-labelledby="travel-title" hidden>
-        <p class="wedding-eyebrow">Meet us in wine country</p>
         <h1 id="travel-title" tabindex="-1">Getting here &amp; staying here</h1>
         <p class="page-intro">We’re celebrating at Europa Village in Temecula, California.</p>
-        <div class="info-grid">
+        <div class="info-grid travel-rows">
           <article><svg class="travel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="m22 2-7 20-4-9-9-4Z" />
               <path d="M22 2 11 13" />
             </svg>
-            <h2>By air</h2>
-            <p>Airport options and travel details are coming soon.</p>
+            <div class="travel-copy">
+              <p class="wedding-eyebrow travel-label">01 / THE JOURNEY</p>
+              <h2>Getting here</h2>
+              <p>Airport options and travel details are coming soon.</p>
+            </div>
           </article>
           <article><svg class="travel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M6 22V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v19M3 22h18M10 22v-5h4v5" />
               <path d="M9 6h1m4 0h1M9 10h1m4 0h1M9 14h1m4 0h1" />
             </svg>
-            <h2>Stay a little longer</h2>
-            <p>Hotel recommendations and any room block information will be shared here.</p>
+            <div class="travel-copy">
+              <p class="wedding-eyebrow travel-label">02 / YOUR STAY</p>
+              <h2>Stay a little longer</h2>
+              <p>Hotel recommendations and any room block information will be shared here.</p>
+            </div>
           </article>
           <article><svg class="travel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -212,26 +218,22 @@
               <circle cx="8.5" cy="16" r=".75" />
               <circle cx="15.5" cy="16" r=".75" />
             </svg>
-            <h2>Getting around</h2>
-            <p>Parking, rideshare and any shuttle details will be added as plans are finalized.</p>
+            <div class="travel-copy">
+              <p class="wedding-eyebrow travel-label">03 / GETTING AROUND</p>
+              <h2>From here to there</h2>
+              <p>Parking, rideshare and any shuttle details will be added as plans are finalized.</p>
+            </div>
           </article>
         </div>
       </section>
 
       <section class="wedding-page inner-page" id="rsvp" aria-labelledby="rsvp-title" hidden>
-        <p class="wedding-eyebrow">We hope you’ll join us</p>
         <h1 id="rsvp-title" tabindex="-1">Kindly reply</h1>
         <p class="page-intro">RSVPs aren’t open just yet. Please check back when you receive your invitation.</p>
-        <div class="rsvp-preview">
-          <p class="wedding-eyebrow">A little preview</p>
-          <p>You’ll be able to reply for everyone on your invitation, choose your meals, share dietary needs and request
-            a song for the dance floor.</p>
-          <p class="muted">The RSVP deadline and brunch details will be shared with your invitation.</p>
-        </div>
       </section>
 
       <section class="wedding-page inner-page" id="wedding-party" aria-labelledby="party-title" hidden>
-        <h1 id="party-title" tabindex="-1">The wedding party</h1>
+        <h1 id="party-title" tabindex="-1">Wedding party</h1>
         <div class="party-grid">
           <section aria-labelledby="bridesmaids-title">
             <h2 id="bridesmaids-title">Bridesmaids</h2>
@@ -617,53 +619,185 @@
       <section class="wedding-page inner-page" id="explore" aria-labelledby="explore-title" hidden>
         <p class="wedding-eyebrow">Make a weekend of it</p>
         <h1 id="explore-title" tabindex="-1">A little exploring</h1>
-        <p class="page-intro">A few favorite places to sip, eat and wander. Our recommendations are coming soon.</p>
-        <div class="info-grid">
-          <article>
-            <h2>Around Temecula</h2>
-            <p>Places to explore downtown and nearby.</p>
-          </article>
-          <article>
-            <h2>Coffee &amp; good food</h2>
-            <p>Our picks for a morning coffee or a meal with friends.</p>
-          </article>
-          <article>
-            <h2>A day in San Diego</h2>
-            <p>Ideas for those making a longer trip of it.</p>
-          </article>
+        <p class="page-intro">Slow mornings, something delicious, and a little adventure. Find a few ways to make the
+          most of your stay.</p>
+        <div class="explore-toolbar">
+          <div class="explore-areas" role="group" aria-label="Choose an area">
+            <button type="button" data-area="temecula" aria-pressed="true">Temecula</button>
+            <button type="button" data-area="san-diego" aria-pressed="false">San Diego</button>
+          </div>
+          <p class="explore-draft">A first look · Sample stops</p>
         </div>
+        <div class="explore-filters" role="group" aria-label="Filter places">
+          <button type="button" data-category="all" aria-pressed="true">All places</button>
+          <button type="button" data-category="coffee" aria-pressed="false">Coffee</button>
+          <button type="button" data-category="food" aria-pressed="false">Food</button>
+          <button type="button" data-category="activities" aria-pressed="false">Things to do</button>
+        </div>
+        <div class="explore-layout">
+          <div class="explore-map-column">
+            <div class="explore-map-frame">
+              <div id="explore-map" aria-label="Interactive map of sample places to explore"></div>
+              <div class="explore-map-message" id="explore-map-message">
+                <p id="explore-map-status" role="status">Loading the map…</p><button id="explore-map-retry"
+                  type="button" hidden>Try again</button>
+              </div>
+              <button type="button" id="explore-reset" class="explore-reset" hidden>Show all stops</button>
+            </div>
+            <div class="explore-selection" id="explore-selection" aria-live="polite"></div>
+            <p class="explore-map-note">Map preview: pins show illustrative stops, not final recommendations. Exact
+              places and directions are coming soon.</p>
+          </div>
+          <div class="explore-places">
+            <div class="explore-list-heading">
+              <h2>Around Temecula</h2>
+              <p id="explore-count" role="status"></p>
+            </div>
+            <ol id="explore-list" aria-label="Places to explore"></ol>
+          </div>
+        </div>
+        <noscript>
+          <p>Our interactive map needs JavaScript. Recommendations will be shared here soon.</p>
+        </noscript>
       </section>
 
       <section class="wedding-page inner-page" id="faqs" aria-labelledby="faqs-title" hidden>
-        <p class="wedding-eyebrow">The little details</p>
         <h1 id="faqs-title" tabindex="-1">Questions &amp; answers</h1>
         <div class="faq-list">
-          <details>
-            <summary>What is the dress code?</summary>
-            <p>We’ll share the dress code here closer to the celebration.</p>
-          </details>
-          <details>
-            <summary>Can we bring our children?</summary>
-            <p>We love your little ones, but our wedding will be an adults-only celebration. Thank you for
-              understanding.</p>
-          </details>
-          <details>
-            <summary>Will the celebration be indoors or outdoors?</summary>
-            <p>Our ceremony and cocktail hour will be outdoors. The reception will be indoors.</p>
-          </details>
-          <details>
-            <summary>Where should I park?</summary>
-            <p>Parking and transportation details are coming soon. Please check the Travel page for updates.</p>
-          </details>
-          <details>
-            <summary>Do you have a registry?</summary>
-            <p>We’ll share our registry on the Registry page when it’s ready.</p>
-          </details>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-1" type="button" aria-expanded="false"
+                aria-controls="faq-answer-1"><span class="faq-number" aria-hidden="true">01.</span><span>What is the
+                  dress code?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" aria-hidden="true"
+              inert>
+              <div>
+                <p>We’ll share the dress code here closer to the celebration.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-2" type="button" aria-expanded="false"
+                aria-controls="faq-answer-2"><span class="faq-number" aria-hidden="true">02.</span><span>Can we bring
+                  our children?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" aria-hidden="true"
+              inert>
+              <div>
+                <p>We love your little ones, but our wedding will be an adults-only celebration. Thank you for
+                  understanding.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-3" type="button" aria-expanded="false"
+                aria-controls="faq-answer-3"><span class="faq-number" aria-hidden="true">03.</span><span>Will the
+                  celebration be indoors or outdoors?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" aria-hidden="true"
+              inert>
+              <div>
+                <p>Our ceremony and cocktail hour will be outdoors. The reception will be indoors.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-4" type="button" aria-expanded="false"
+                aria-controls="faq-answer-4"><span class="faq-number" aria-hidden="true">04.</span><span>Where should I
+                  park?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" aria-hidden="true"
+              inert>
+              <div>
+                <p>Parking and transportation details are coming soon. Please check the Travel page for updates.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-5" type="button" aria-expanded="false"
+                aria-controls="faq-answer-5"><span class="faq-number" aria-hidden="true">05.</span><span>Do you have a
+                  registry?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" aria-hidden="true"
+              inert>
+              <div>
+                <p>We’ll share our registry on the Registry page when it’s ready.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-6" type="button" aria-expanded="false"
+                aria-controls="faq-answer-6"><span class="faq-number" aria-hidden="true">06.</span><span>Can I bring a
+                  plus-one?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" aria-hidden="true"
+              inert>
+              <div>
+                <p>We’ll share details about plus-ones with your invitation.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-7" type="button" aria-expanded="false"
+                aria-controls="faq-answer-7"><span class="faq-number" aria-hidden="true">07.</span><span>What time
+                  should I arrive?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-7" role="region" aria-labelledby="faq-question-7" aria-hidden="true"
+              inert>
+              <div>
+                <p>Arrival and ceremony times will be posted here once the schedule is finalized.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-8" type="button" aria-expanded="false"
+                aria-controls="faq-answer-8"><span class="faq-number" aria-hidden="true">08.</span><span>Can I take
+                  photos during the ceremony?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-8" role="region" aria-labelledby="faq-question-8" aria-hidden="true"
+              inert>
+              <div>
+                <p>We’ll share our ceremony photography plans here closer to the wedding.</p>
+              </div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h2 class="faq-heading"><button class="faq-question" id="faq-question-9" type="button" aria-expanded="false"
+                aria-controls="faq-answer-9"><span class="faq-number" aria-hidden="true">09.</span><span>Who should I
+                  contact if I have questions?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="m5 9 7 7 7-7" />
+                </svg></button></h2>
+            <div class="faq-answer" id="faq-answer-9" role="region" aria-labelledby="faq-question-9" aria-hidden="true"
+              inert>
+              <div>
+                <p>We’ll add a contact person and their details here soon.</p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="wedding-page inner-page" id="registry" aria-labelledby="registry-title" hidden>
-        <p class="wedding-eyebrow">With love &amp; gratitude</p>
         <h1 id="registry-title" tabindex="-1">Our registry</h1>
         <p class="page-intro">Celebrating with you means so much to us. Registry details will be shared here soon.</p>
       </section>
