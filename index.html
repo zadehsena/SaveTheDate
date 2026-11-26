@@ -10,7 +10,8 @@
   <link rel="icon" type="image/png" href="/assets/favicon-192.png?v=3" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180">
   <title>Neusha &amp; Jacob | Our Wedding</title>
-  <meta name="description" content="The wedding website for Neusha and Jacob. Enter your guest code for updates about our celebration in Temecula, California.">
+  <meta name="description"
+    content="The wedding website for Neusha and Jacob. Enter your guest code for updates about our celebration in Temecula, California.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://neushaandjacob.com/">
   <meta property="og:site_name" content="Neusha &amp; Jacob">
@@ -24,8 +25,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://neushaandjacob.com/assets/save-the-date-social-v2.jpg">
   <link rel="canonical" href="https://neushaandjacob.com/">
-  <link rel="stylesheet" href="gate.css?v=9">
-  <script src="gate.js?v=2" defer></script>
+  <link rel="stylesheet" href="gate.css?v=10">
+  <link rel="stylesheet" href="wedding.css?v=11">
+  <script src="gate.js?v=3" defer></script>
+  <script src="wedding.js?v=3" defer></script>
 </head>
 
 <body>
@@ -56,25 +59,621 @@
           <form id="access-form" action="#" method="post">
             <label id="guest-code-label" for="guest-code-1">Guest access code</label>
             <div class="code-digits" role="group" aria-labelledby="guest-code-label">
-              <input class="code-digit" id="guest-code-1" name="digit1" type="password" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]" aria-label="Guest code digit 1 of 4" aria-describedby="code-error" required>
-              <input class="code-digit" name="digit2" type="password" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]" aria-label="Guest code digit 2 of 4" aria-describedby="code-error" required>
-              <input class="code-digit" name="digit3" type="password" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]" aria-label="Guest code digit 3 of 4" aria-describedby="code-error" required>
-              <input class="code-digit" name="digit4" type="password" inputmode="numeric" autocomplete="off" maxlength="1" pattern="[0-9]" aria-label="Guest code digit 4 of 4" aria-describedby="code-error" required>
+              <input class="code-digit" id="guest-code-1" name="digit1" type="password" inputmode="numeric"
+                autocomplete="off" maxlength="1" pattern="[0-9]" aria-label="Guest code digit 1 of 4"
+                aria-describedby="code-error" required>
+              <input class="code-digit" name="digit2" type="password" inputmode="numeric" autocomplete="off"
+                maxlength="1" pattern="[0-9]" aria-label="Guest code digit 2 of 4" aria-describedby="code-error"
+                required>
+              <input class="code-digit" name="digit3" type="password" inputmode="numeric" autocomplete="off"
+                maxlength="1" pattern="[0-9]" aria-label="Guest code digit 3 of 4" aria-describedby="code-error"
+                required>
+              <input class="code-digit" name="digit4" type="password" inputmode="numeric" autocomplete="off"
+                maxlength="1" pattern="[0-9]" aria-label="Guest code digit 4 of 4" aria-describedby="code-error"
+                required>
             </div>
             <p id="code-error" class="code-error" role="alert" hidden>That code isn't quite right. Please try again.</p>
             <button type="submit">Enter</button>
           </form>
         </section>
 
-        <section id="gate-unlocked" aria-labelledby="welcome-title" hidden>
-          <p class="eyebrow unlocked-eyebrow">You're in</p>
-          <h2 id="welcome-title" tabindex="-1">We're so glad you're here.</h2>
-          <p class="intro">Our wedding website is coming soon. We can't wait to share more of the day with you.</p>
-        </section>
+
 
       </div>
     </main>
   </div>
+
+  <div id="wedding-site" hidden>
+    <a class="skip-link" href="#wedding-content">Skip to content</a>
+    <header class="wedding-header">
+      <a class="monogram" href="#home" aria-label="Neusha and Jacob home">N<span>&amp;</span>J</a>
+      <nav class="wedding-nav" aria-label="Wedding navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#travel">Travel</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#wedding-party">Wedding Party</a>
+        <a href="#explore">Explore</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#registry">Registry</a>
+      </nav>
+    </header>
+
+    <main id="wedding-content" tabindex="-1">
+      <section class="wedding-page" id="home" aria-labelledby="home-title">
+        <div class="home-intro">
+          <p class="wedding-eyebrow">We’re getting married</p>
+          <h1 id="home-title" tabindex="-1">Neusha Zadeh <span>&amp;</span> Jacob Ortega</h1>
+          <p class="wedding-date">Friday, October 8th, 2027</p>
+          <p class="wedding-location"><span>Temecula, CA</span></p>
+        </div>
+        <figure class="engagement-photo">
+          <img src="assets/save-the-date-hero-color.jpg" alt="Neusha and Jacob embracing in the California hills"
+            width="1536" height="1024">
+        </figure>
+        <section class="countdown-section" aria-labelledby="countdown-heading">
+          <h2 id="countdown-heading">Counting down to forever</h2>
+          <div class="countdown" role="timer" aria-label="Time until our wedding day">
+            <div><span id="countdown-days">—</span><span class="countdown-label">Days</span></div>
+            <div><span id="countdown-hours">—</span><span class="countdown-label">Hours</span></div>
+            <div><span id="countdown-minutes">—</span><span class="countdown-label">Minutes</span></div>
+            <div><span id="countdown-seconds">—</span><span class="countdown-label">Seconds</span></div>
+          </div>
+          <p id="wedding-day-message" hidden>It’s our wedding day!</p>
+        </section>
+        <section class="weekend-preview" aria-labelledby="weekend-title">
+          <h2 id="weekend-title">A weekend to remember</h2>
+          <div class="weekend-grid">
+            <article>
+              <p class="wedding-eyebrow">Thursday, October 7</p>
+              <h3>Welcome Drinks</h3>
+              <p>For our out-of-town guests</p><span class="detail-note">Details to come</span>
+            </article>
+            <article>
+              <p class="wedding-eyebrow">Friday, October 8</p>
+              <h3>The Wedding</h3>
+              <p>Europa Village · Temecula, CA</p><a class="text-link" href="#schedule">View the schedule <span
+                  aria-hidden="true">→</span></a>
+            </article>
+            <article>
+              <p class="wedding-eyebrow">Saturday, October 9</p>
+              <h3>Goodbye Brunch</h3>
+              <p>One last celebration together</p><span class="detail-note">Details to come</span>
+            </article>
+          </div>
+          <a class="wedding-button" href="#rsvp">RSVP</a>
+        </section>
+      </section>
+
+      <section class="wedding-page inner-page" id="schedule" aria-labelledby="schedule-title" hidden>
+        <p class="wedding-eyebrow">October 7–9, 2027</p>
+        <h1 id="schedule-title" tabindex="-1">The weekend</h1>
+        <p class="page-intro">We can’t wait to celebrate with you. More details are on their way.</p>
+        <div class="schedule-list">
+          <article>
+            <p class="wedding-eyebrow">Thursday, October 7, 2027</p>
+            <h2>Welcome Drinks</h2>
+            <p>For our out-of-town guests</p>
+            <p class="muted">Time &amp; location to come</p>
+          </article>
+          <article>
+            <p class="wedding-eyebrow">Friday, October 8, 2027</p>
+            <h2>Wedding Day</h2>
+            <p>Europa Village · Temecula, California</p>
+            <dl class="event-times">
+              <div>
+                <dt>Ceremony</dt>
+                <dd>Time to come</dd>
+              </div>
+              <div>
+                <dt>Cocktail Hour</dt>
+                <dd>Time to come</dd>
+              </div>
+              <div>
+                <dt>Reception</dt>
+                <dd>Time to come</dd>
+              </div>
+            </dl>
+          </article>
+          <article>
+            <p class="wedding-eyebrow">Saturday, October 9, 2027</p>
+            <h2>Goodbye Brunch</h2>
+            <p>One last celebration together</p>
+            <p class="muted">Time &amp; location to come</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wedding-page inner-page" id="travel" aria-labelledby="travel-title" hidden>
+        <p class="wedding-eyebrow">Meet us in wine country</p>
+        <h1 id="travel-title" tabindex="-1">Getting here &amp; staying here</h1>
+        <p class="page-intro">We’re celebrating at Europa Village in Temecula, California.</p>
+        <div class="info-grid">
+          <article><svg class="travel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+            <h2>By air</h2>
+            <p>Airport options and travel details are coming soon.</p>
+          </article>
+          <article><svg class="travel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 22V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v19M3 22h18M10 22v-5h4v5" />
+              <path d="M9 6h1m4 0h1M9 10h1m4 0h1M9 14h1m4 0h1" />
+            </svg>
+            <h2>Stay a little longer</h2>
+            <p>Hotel recommendations and any room block information will be shared here.</p>
+          </article>
+          <article><svg class="travel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="5" y="2" width="14" height="18" rx="3" />
+              <path d="M5 11h14M12 5v6M8 5h8M7 20v2m10-2v2" />
+              <circle cx="8.5" cy="16" r=".75" />
+              <circle cx="15.5" cy="16" r=".75" />
+            </svg>
+            <h2>Getting around</h2>
+            <p>Parking, rideshare and any shuttle details will be added as plans are finalized.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wedding-page inner-page" id="rsvp" aria-labelledby="rsvp-title" hidden>
+        <p class="wedding-eyebrow">We hope you’ll join us</p>
+        <h1 id="rsvp-title" tabindex="-1">Kindly reply</h1>
+        <p class="page-intro">RSVPs aren’t open just yet. Please check back when you receive your invitation.</p>
+        <div class="rsvp-preview">
+          <p class="wedding-eyebrow">A little preview</p>
+          <p>You’ll be able to reply for everyone on your invitation, choose your meals, share dietary needs and request
+            a song for the dance floor.</p>
+          <p class="muted">The RSVP deadline and brunch details will be shared with your invitation.</p>
+        </div>
+      </section>
+
+      <section class="wedding-page inner-page" id="wedding-party" aria-labelledby="party-title" hidden>
+        <h1 id="party-title" tabindex="-1">The wedding party</h1>
+        <div class="party-grid">
+          <section aria-labelledby="bridesmaids-title">
+            <h2 id="bridesmaids-title">Bridesmaids</h2>
+            <ul>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Claire O’Neil" aria-pressed="false" data-person="Claire O’Neil">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Claire</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Claire O’Neil <span>Maid of Honor</span></div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Pragna Sutrave" aria-pressed="false" data-person="Pragna Sutrave">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Pragna</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Pragna Sutrave</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Jessica Ortega" aria-pressed="false" data-person="Jessica Ortega">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Jessica</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Jessica Ortega</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Jamie Ortega" aria-pressed="false" data-person="Jamie Ortega">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Jamie</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Jamie Ortega</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Oesa Vinesett" aria-pressed="false" data-person="Oesa Vinesett">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Oesa</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Oesa Vinesett</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Abby Chapman" aria-pressed="false" data-person="Abby Chapman">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Abby</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Abby Chapman</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card" aria-label="Read about Nancy Sun"
+                  aria-pressed="false" data-person="Nancy Sun">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Nancy</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Nancy Sun</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Anna Sharma" aria-pressed="false" data-person="Anna Sharma">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Anna</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Anna Sharma</div>
+              </li>
+            </ul>
+          </section>
+          <section aria-labelledby="groomsmen-title">
+            <h2 id="groomsmen-title">Groomsmen</h2>
+            <ul>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Earl Gomez" aria-pressed="false" data-person="Earl Gomez">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Earl</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Earl Gomez <span>Best Man</span></div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Joseph Slmani" aria-pressed="false" data-person="Joseph Slmani">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Joseph</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Joseph Slmani</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Jack DeLeon" aria-pressed="false" data-person="Jack DeLeon">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Jack</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Jack DeLeon</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Leo Ortega III" aria-pressed="false" data-person="Leo Ortega III">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Leo</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Leo Ortega III</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Sena Zadeh" aria-pressed="false" data-person="Sena Zadeh">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Sena</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Sena Zadeh</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Francis Macapinlac" aria-pressed="false" data-person="Francis Macapinlac">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet
+                        Francis</span><span class="party-bio">A favorite memory and a little about our friendship. More
+                        soon!</span><span class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Francis Macapinlac</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Job Kilmani" aria-pressed="false" data-person="Job Kilmani">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Job</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Job Kilmani</div>
+              </li>
+              <li><button class="party-photo" type="button" title="Click to flip card"
+                  aria-label="Read about Juan Montero" aria-pressed="false" data-person="Juan Montero">
+                  <span class="party-card-inner">
+                    <span class="party-card-front"><span class="party-silhouette"><svg viewBox="0 0 300 410"
+                          aria-hidden="true" focusable="false">
+                          <circle cx="150" cy="145" r="60" />
+                          <path d="M26 410v-60q0-115 124-115t124 115v60Z" />
+                        </svg></span><span class="party-flip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                          stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                    <span class="party-card-back" aria-hidden="true"><span class="party-bio-label">Meet Juan</span><span
+                        class="party-bio">A favorite memory and a little about our friendship. More soon!</span><span
+                        class="party-card-hint">Click to return</span><span class="party-flip-icon"
+                        aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 7a8 8 0 0 0-13-1L4 9m0-5v5h5M4 17a8 8 0 0 0 13 1l3-3m0 5v-5h-5" />
+                        </svg></span></span>
+                  </span>
+                </button>
+                <div class="party-name">Juan Montero</div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="wedding-page inner-page" id="explore" aria-labelledby="explore-title" hidden>
+        <p class="wedding-eyebrow">Make a weekend of it</p>
+        <h1 id="explore-title" tabindex="-1">A little exploring</h1>
+        <p class="page-intro">A few favorite places to sip, eat and wander. Our recommendations are coming soon.</p>
+        <div class="info-grid">
+          <article>
+            <h2>Around Temecula</h2>
+            <p>Places to explore downtown and nearby.</p>
+          </article>
+          <article>
+            <h2>Coffee &amp; good food</h2>
+            <p>Our picks for a morning coffee or a meal with friends.</p>
+          </article>
+          <article>
+            <h2>A day in San Diego</h2>
+            <p>Ideas for those making a longer trip of it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wedding-page inner-page" id="faqs" aria-labelledby="faqs-title" hidden>
+        <p class="wedding-eyebrow">The little details</p>
+        <h1 id="faqs-title" tabindex="-1">Questions &amp; answers</h1>
+        <div class="faq-list">
+          <details>
+            <summary>What is the dress code?</summary>
+            <p>We’ll share the dress code here closer to the celebration.</p>
+          </details>
+          <details>
+            <summary>Can we bring our children?</summary>
+            <p>We love your little ones, but our wedding will be an adults-only celebration. Thank you for
+              understanding.</p>
+          </details>
+          <details>
+            <summary>Will the celebration be indoors or outdoors?</summary>
+            <p>Our ceremony and cocktail hour will be outdoors. The reception will be indoors.</p>
+          </details>
+          <details>
+            <summary>Where should I park?</summary>
+            <p>Parking and transportation details are coming soon. Please check the Travel page for updates.</p>
+          </details>
+          <details>
+            <summary>Do you have a registry?</summary>
+            <p>We’ll share our registry on the Registry page when it’s ready.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wedding-page inner-page" id="registry" aria-labelledby="registry-title" hidden>
+        <p class="wedding-eyebrow">With love &amp; gratitude</p>
+        <h1 id="registry-title" tabindex="-1">Our registry</h1>
+        <p class="page-intro">Celebrating with you means so much to us. Registry details will be shared here soon.</p>
+      </section>
+    </main>
+    <footer class="wedding-footer"><a class="monogram" href="#home" aria-label="Back to home">N<span>&amp;</span>J</a>
+      <p>October 8, 2027 · Temecula, California</p><a class="footer-save-date" href="savethedate/">View our save the
+        date</a>
+    </footer>
+  </div>
+
 </body>
 
 </html>

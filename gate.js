@@ -1,13 +1,13 @@
-// Temporary presentation gate for the coming-soon page. Static hosting cannot protect private content.
+// Guest presentation gate. Static hosting cannot protect private content.
 const accessForm = document.querySelector('#access-form');
 const codeDigits = [...document.querySelectorAll('.code-digit')];
 const codeError = document.querySelector('#code-error');
 const accessKey = 'neusha-jacob-guest-access';
 
 function showWeddingWelcome() {
-  document.querySelector('#gate-locked').hidden = true;
-  document.querySelector('#gate-unlocked').hidden = false;
-  document.querySelector('#welcome-title').focus();
+  document.querySelector('.entry-layout').hidden = true;
+  document.querySelector('#wedding-site').hidden = false;
+  document.querySelector('#home-title').focus({ preventScroll: true });
 }
 
 try {

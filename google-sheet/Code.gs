@@ -40,6 +40,8 @@ function doPost(e) {
     if (!firstName || !lastName || !phone || !street || !city || !state || !zip ||
         !/^[A-Za-z0-9_-]{10,80}$/.test(submissionId) ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !/^[0-9()\s-]+$/.test(phone) || phone.replace(/\D/g, '').length !== 10 ||
+        !/^[A-Za-z]{2}$/.test(state) || !/^[0-9]{5}$/.test(zip) ||
         inviteeFirstNames.length !== inviteeLastNames.length) {
       return page('Please check your details', 'A required field is missing or invalid. Go back and try again.');
     }
@@ -62,7 +64,7 @@ function doPost(e) {
       const lastRow = sheet.getLastRow();
       if (lastRow > 1 && sheet.getRange(2, SUBMISSION_ID_COLUMN, lastRow - 1, 1)
           .createTextFinder(submissionId).matchEntireCell(true).findNext()) {
-        return page('Thank you', 'We already received these details. No duplicate was added.');
+        return page('Thank you!', 'We already received these details.', 'We can’t wait to celebrate with you!');
       }
 
       sheet.appendRow([
@@ -74,7 +76,7 @@ function doPost(e) {
       lock.releaseLock();
     }
 
-    return page('Thank you', 'Your details have been received. We can’t wait to celebrate with you!');
+    return page('Thank you!', 'Your details have been received.', 'We can’t wait to celebrate with you!');
   } catch (error) {
     console.error(error);
     return page('Unable to send', 'Your details were not saved. Please go back and try again.');
@@ -121,12 +123,13 @@ function safeCell(input) {
   return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
-function page(title, message) {
+function page(title, message, secondLine) {
   return HtmlService.createHtmlOutput(
     '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + title + '</title><style>' +
     'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8f6ef;color:#273a33;font-family:Georgia,serif;text-align:center}' +
     'main{max-width:34rem;padding:2rem}h1{font-size:2.5rem;font-weight:400}p{font-size:1.3rem;line-height:1.5}' +
-    '</style></head><body><main><h1>' + title + '</h1><p>' + message + '</p></main></body></html>'
+    '</style></head><body><main><h1>' + title + '</h1><p>' + message + '</p>' +
+    (secondLine ? '<p>' + secondLine + '</p>' : '') + '</main></body></html>'
   ).setTitle(title);
 }
